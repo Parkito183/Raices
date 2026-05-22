@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Raíces Verdes – Bienes Raíces</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Tahoma,sans-serif;background:#F7F9F3;color:#3B4A30}
+  img{display:block}
+  button{font-family:inherit;cursor:pointer}
+  input,textarea{font-family:inherit}
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-track{background:#EAF2DC}
+  ::-webkit-scrollbar-thumb{background:#8DB564;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const P="#8DB564",PL="#EAF2DC",PD="#4E7A28",CREAM="#F7F9F3",DARK="#243318",TEXT="#3B4A30",MUTED="#7A8A6E",W="#FFFFFF";
+
+const properties=[
+  {id:1,type:"Casa Residencial",title:"Casa con Alberca en Playa del Carmen",location:"Playa del Carmen, Quintana Roo",price:"$4,200,000 MXN",priceUSD:"~$210,000 USD",area:"320 m²",rooms:4,baths:3,parking:2,
+  image:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+  description:"Hermosa residencia con alberca privada, jardín tropical y acabados de primera. Ubicada en privada con seguridad las 24h, a solo 10 minutos de la Quinta Avenida y la playa. Ideal para vivir o invertir.",
+  features:["Alberca privada","Jardín tropical","Cocina integral","Área de BBQ","Cuarto de servicio","Seguridad 24h","Paneles solares"],
+  seller:{name:"Carlos Mendoza",phone:"+52 984 123 4567",email:"carlos@raicesverdes.mx",years:8}},
+
+  {id:2,type:"Terreno Comercial",title:"Terreno en Zona Hotelera de Cancún",location:"Cancún, Quintana Roo",price:"$6,800,000 MXN",priceUSD:"~$340,000 USD",area:"1,200 m²",rooms:null,baths:null,parking:null,
+  image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80",
+  description:"Terreno con uso de suelo comercial en la exclusiva Zona Hotelera de Cancún. Alta plusvalía garantizada, acceso a 2 vialidades principales y todos los servicios al frente. Escrituras 100% limpias.",
+  features:["Uso de suelo H3","Escrituras limpias","Servicios al frente","Alta plusvalía","Acceso a 2 vialidades","Topografía plana"],
+  seller:{name:"Ana Flores",phone:"+52 998 456 7890",email:"ana@raicesverdes.mx",years:12}},
+
+  {id:3,type:"Departamento",title:"Departamento Biofílico en Tulum",location:"Tulum, Quintana Roo",price:"$2,950,000 MXN",priceUSD:"~$147,500 USD",area:"95 m²",rooms:2,baths:2,parking:1,
+  image:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+  description:"Moderno departamento con diseño biofílico, terrazas privadas y amenidades de clase mundial. A 5 minutos de las ruinas mayas y la playa de Tulum. ROI vacacional de 12% anual.",
+  features:["Terraza privada","Cenote comunitario","Diseño biofílico","Coworking","Pet friendly","Roof garden","Gym"],
+  seller:{name:"Jorge Ríos",phone:"+52 984 789 0123",email:"jorge@raicesverdes.mx",years:5}},
+
+  {id:4,type:"Villa Privada",title:"Villa Exclusiva Frente a Laguna Bacalar",location:"Bacalar, Quintana Roo",price:"$8,500,000 MXN",priceUSD:"~$425,000 USD",area:"650 m²",rooms:5,baths:4,parking:3,
+  image:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80",
+  description:"Espectacular villa con vista panorámica a la Laguna de los 7 Colores. Muelle privado, palapa de lujo y diseño arquitectónico que fusiona lo moderno con la naturaleza.",
+  features:["Muelle privado","Vista a la laguna","Palapa de lujo","Estudio independiente","Generador","Cisterna 50,000L","Cocina gourmet"],
+  seller:{name:"María Castillo",phone:"+52 983 234 5678",email:"maria@raicesverdes.mx",years:10}},
+
+  {id:5,type:"Terreno Residencial",title:"Lote en Fraccionamiento Mérida Norte",location:"Mérida, Yucatán",price:"$980,000 MXN",priceUSD:"~$49,000 USD",area:"400 m²",rooms:null,baths:null,parking:null,
+  image:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800&q=80",
+  description:"Terreno en fraccionamiento privado con vigilancia 24h. Acepta crédito bancario INFONAVIT y FOVISSSTE. Zona de rápida urbanización con todos los servicios.",
+  features:["Vigilancia 24h","Todos los servicios","Calle adoquinada","Áreas verdes","Club house","Acepta INFONAVIT","Escrituras en 30 días"],
+  seller:{name:"Luis Herrera",phone:"+52 999 345 6789",email:"luis@raicesverdes.mx",years:7}},
+
+  {id:6,type:"Penthouse",title:"Penthouse Vista 360° en Isla Mujeres",location:"Isla Mujeres, Quintana Roo",price:"$5,100,000 MXN",priceUSD:"~$255,000 USD",area:"180 m²",rooms:3,baths:3,parking:1,
+  image:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80",
+  description:"Impresionante penthouse con rooftop privado, jacuzzi y vista 360° al Mar Caribe. Acabados de importación italiana, amueblado de diseñador. La joya del Caribe Mexicano.",
+  features:["Rooftop privado","Jacuzzi exterior","Vista 360° al mar","Acabados italianos","Amueblado","Acceso al mar","Smart home"],
+  seller:{name:"Sofía Luna",phone:"+52 998 567 8901",email:"sofia@raicesverdes.mx",years:6}}
+];
+
+const payments=[
+  {label:"PayPal",bg:"#003087",icon:"🔵",info:"Haz tu pago a pagos@raicesverdes.mx — recibirás confirmación en 24h."},
+  {label:"BBVA",bg:"#1DA462",icon:"🏦",info:"Cuenta 0123 4567 8901 · CLABE 012850012345678901 a nombre de Raíces Verdes S.A. de C.V."},
+  {label:"Santander",bg:"#CC0000",icon:"🏦",info:"Cuenta 6543 2109 8765 · CLABE 014850065432109876 — incluye tu nombre en la referencia."},
+  {label:"Banorte",bg:"#E05C00",icon:"🏦",info:"Cuenta 7890 1234 5678 · CLABE 072850078901234567 — envía comprobante a info@raicesverdes.mx."},
+  {label:"SPEI",bg:"#2C2C2C",icon:"⚡",info:"CLABE interbancaria 659850001234567890 — cualquier banco, aplicación inmediata."}
+];
+
+function App(){
+  const [sel,setSel]=React.useState(null);
+  const [showForm,setShowForm]=React.useState(false);
+  const [form,setForm]=React.useState({name:"",email:"",phone:"",message:""});
+  const [sent,setSent]=React.useState(false);
+  const [pay,setPay]=React.useState(null);
+
+  const open=(p)=>{setSel(p);setShowForm(false);setSent(false);setPay(null);setForm({name:"",email:"",phone:"",message:""});document.body.style.overflow="hidden";};
+  const close=()=>{setSel(null);setShowForm(false);setSent(false);setPay(null);document.body.style.overflow="";};
+  const send=()=>{if(form.name&&form.email){setSent(true);setTimeout(()=>{setSent(false);setShowForm(false);setForm({name:"",email:"",phone:"",message:""});},3000);}};
+
+  const navBtn=(label,emoji)=>(
+    <a href={`#${label}`} style={{background:"transparent",color:MUTED,border:"none",borderRadius:"8px",padding:"0.5rem 1rem",cursor:"pointer",fontSize:"0.85rem",textDecoration:"none",display:"inline-block"}}
+      onMouseEnter={e=>{e.target.style.background=P;e.target.style.color=W;}}
+      onMouseLeave={e=>{e.target.style.background="transparent";e.target.style.color=MUTED;}}>
+      {emoji} {label.charAt(0).toUpperCase()+label.slice(1)}
+    </a>
+  );
+
+  return (
+    <div style={{fontFamily:"'Segoe UI',Tahoma,sans-serif",background:CREAM,minHeight:"100vh",color:TEXT}}>
+
+      {/* NAV */}
+      <nav style={{background:W,borderBottom:`3px solid ${P}`,padding:"0 2rem",display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,zIndex:100,boxShadow:"0 2px 12px rgba(141,181,100,0.12)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:"0.75rem",padding:"0.9rem 0"}}>
+          <svg width="42" height="42" viewBox="0 0 42 42">
+            <circle cx="21" cy="21" r="21" fill={P}/>
+            <text x="21" y="27" textAnchor="middle" fill={W} fontSize="20" fontWeight="800" fontFamily="serif">R</text>
+            <circle cx="30" cy="12" r="7" fill={PD}/>
+            <line x1="30" y1="5.5" x2="30" y2="18.5" stroke={W} strokeWidth="1.8" strokeLinecap="round"/>
+            <line x1="23.5" y1="12" x2="36.5" y2="12" stroke={W} strokeWidth="1.8" strokeLinecap="round"/>
+          </svg>
+          <div>
+            <div style={{fontWeight:800,fontSize:"1.15rem",color:DARK,letterSpacing:"-0.5px",lineHeight:1}}>Raíces Verdes</div>
+            <div style={{fontSize:"0.62rem",color:MUTED,letterSpacing:"1.5px",textTransform:"uppercase"}}>Bienes Raíces · Desde 2009</div>
+          </div>
+        </div>
+        <div style={{display:"flex",gap:"0.2rem"}}>
+          {navBtn("inicio","🏠")}
+          {navBtn("propiedades","🏘️")}
+          {navBtn("nosotros","🌿")}
+        </div>
+        <div style={{fontSize:"0.82rem",color:MUTED}}>📞 <span style={{color:DARK,fontWeight:600}}>+52 984 100 0000</span></div>
+      </nav>
+
+      {/* HERO */}
+      <div id="inicio" style={{background:`linear-gradient(135deg,${DARK} 0%,#2E5C18 55%,#4A8A2A 100%)`,color:W,padding:"5.5rem 2rem",textAlign:"center",position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",inset:0,backgroundImage:"radial-gradient(circle at 1.5px 1.5px,rgba(141,181,100,0.15) 1px,transparent 0)",backgroundSize:"32px 32px"}}/>
+        <div style={{position:"relative",maxWidth:"750px",margin:"0 auto"}}>
+          <div style={{display:"inline-block",background:"rgba(141,181,100,0.18)",border:`1px solid ${P}`,borderRadius:"20px",padding:"0.35rem 1.1rem",fontSize:"0.8rem",color:P,marginBottom:"1.75rem",letterSpacing:"1px"}}>🌿 Tu hogar soñado, nuestra misión</div>
+          <h1 style={{fontSize:"clamp(2rem,5vw,3.4rem)",fontWeight:900,margin:"0 0 1.1rem",lineHeight:1.12}}>
+            Encuentra tu <span style={{color:P}}>propiedad ideal</span><br/>en el Caribe Mexicano
+          </h1>
+          <p style={{fontSize:"1.1rem",color:"rgba(255,255,255,0.72)",marginBottom:"2.25rem",lineHeight:1.65}}>
+            Más de 15 años conectando familias con sus hogares soñados.<br/>Transparencia, confianza y resultados reales.
+          </p>
+          <div style={{display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap"}}>
+            <a href="#propiedades" style={{background:P,color:W,border:"none",borderRadius:"10px",padding:"0.9rem 2.2rem",fontSize:"1rem",fontWeight:700,cursor:"pointer",textDecoration:"none",boxShadow:`0 4px 20px rgba(141,181,100,0.4)`}}>Ver Propiedades →</a>
+            <a href="#nosotros" style={{background:"transparent",color:W,border:"1px solid rgba(255,255,255,0.35)",borderRadius:"10px",padding:"0.9rem 2.2rem",fontSize:"1rem",textDecoration:"none"}}>Conoce la Empresa</a>
+          </div>
+        </div>
+      </div>
+
+      {/* STATS */}
+      <div style={{background:P,display:"flex",justifyContent:"center",flexWrap:"wrap"}}>
+        {[["150+","Propiedades vendidas"],["15","Años de experiencia"],["98%","Clientes satisfechos"],["6","Ciudades en el Caribe"]].map(([n,l],i)=>(
+          <div key={l} style={{padding:"1.25rem 3rem",textAlign:"center",borderRight:i<3?"1px solid rgba(255,255,255,0.25)":"none"}}>
+            <div style={{fontSize:"1.7rem",fontWeight:900,color:W,lineHeight:1}}>{n}</div>
+            <div style={{fontSize:"0.73rem",color:"rgba(255,255,255,0.82)",marginTop:"0.3rem"}}>{l}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* MISIÓN / VISIÓN / OBJETIVOS */}
+      <div id="nosotros" style={{maxWidth:"1120px",margin:"5rem auto",padding:"0 2rem"}}>
+        <div style={{textAlign:"center",marginBottom:"3rem"}}>
+          <div style={{fontSize:"0.75rem",color:P,letterSpacing:"2.5px",textTransform:"uppercase",fontWeight:600,marginBottom:"0.6rem"}}>Quiénes Somos</div>
+          <h2 style={{fontSize:"2.1rem",fontWeight:800,color:DARK}}>Más que bienes raíces, construimos futuros</h2>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:"1.75rem"}}>
+          {[
+            {emoji:"🌱",title:"Misión",accent:P,light:"#EAF5D5",text:"Brindar soluciones inmobiliarias integrales con honestidad, transparencia y profesionalismo, asegurando que cada cliente encuentre la propiedad que mejor se adapte a sus necesidades y posibilidades económicas."},
+            {emoji:"🔭",title:"Visión",accent:"#4A9BB8",light:"#D8EEF7",text:"Ser la inmobiliaria líder del Caribe Mexicano para 2030, reconocida por su innovación tecnológica, excelencia en el servicio y compromiso con el desarrollo sostenible de las comunidades donde operamos."},
+            {emoji:"🎯",title:"Objetivos",accent:"#C4923A",light:"#FAF0D8",text:"Incrementar la cartera de propiedades en 30% anual, digitalizar el 100% de nuestros procesos, expandirnos a 3 nuevas ciudades y mantener una calificación de satisfacción superior al 95% entre nuestros clientes."}
+          ].map(item=>(
+            <div key={item.title}
+              onMouseEnter={e=>e.currentTarget.style.transform="translateY(-5px)"}
+              onMouseLeave={e=>e.currentTarget.style.transform="translateY(0)"}
+              style={{background:item.light,borderLeft:`5px solid ${item.accent}`,borderRadius:"14px",padding:"2rem",transition:"transform 0.25s"}}>
+              <div style={{fontSize:"2.2rem",marginBottom:"0.75rem"}}>{item.emoji}</div>
+              <h3 style={{fontSize:"1.25rem",fontWeight:800,color:DARK,margin:"0 0 0.85rem"}}>{item.title}</h3>
+              <p style={{margin:0,color:"#3D5030",lineHeight:1.7,fontSize:"0.93rem"}}>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* PROPIEDADES */}
+      <div id="propiedades" style={{background:"#EFF6E5",padding:"5rem 2rem"}}>
+        <div style={{maxWidth:"1120px",margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:"3rem"}}>
+            <div style={{fontSize:"0.75rem",color:P,letterSpacing:"2.5px",textTransform:"uppercase",fontWeight:600,marginBottom:"0.6rem"}}>Nuestro Catálogo</div>
+            <h2 style={{fontSize:"2.1rem",fontWeight:800,color:DARK,margin:"0 0 0.5rem"}}>Propiedades Destacadas</h2>
+            <p style={{color:MUTED,fontSize:"0.95rem"}}>Haz clic en cualquier tarjeta para ver todos los detalles</p>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(320px,1fr))",gap:"1.75rem"}}>
+            {properties.map(p=>(
+              <div key={p.id} onClick={()=>open(p)}
+                onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-7px)";e.currentTarget.style.boxShadow="0 16px 40px rgba(45,74,30,0.16)";}}
+                onMouseLeave={e=>{e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow="0 2px 12px rgba(45,74,30,0.07)";}}
+                style={{background:W,borderRadius:"16px",overflow:"hidden",cursor:"pointer",border:"1px solid rgba(141,181,100,0.25)",transition:"all 0.28s",boxShadow:"0 2px 12px rgba(45,74,30,0.07)"}}>
+                <div style={{position:"relative",height:"210px",overflow:"hidden"}}>
+                  <img src={p.image} alt={p.title} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+                  <div style={{position:"absolute",inset:0,background:"linear-gradient(to top,rgba(0,0,0,0.35) 0%,transparent 60%)"}}/>
+                  <div style={{position:"absolute",top:"0.85rem",left:"0.85rem",background:P,color:W,fontSize:"0.7rem",fontWeight:700,borderRadius:"20px",padding:"0.28rem 0.85rem"}}>{p.type}</div>
+                  <div style={{position:"absolute",bottom:"0.85rem",right:"0.85rem",background:"rgba(255,255,255,0.96)",color:PD,fontSize:"0.92rem",fontWeight:800,borderRadius:"8px",padding:"0.3rem 0.8rem"}}>{p.price}</div>
+                </div>
+                <div style={{padding:"1.25rem 1.4rem"}}>
+                  <h3 style={{margin:"0 0 0.4rem",fontSize:"1rem",fontWeight:700,color:DARK,lineHeight:1.3}}>{p.title}</h3>
+                  <div style={{color:MUTED,fontSize:"0.8rem",marginBottom:"1rem"}}>📍 {p.location}</div>
+                  <div style={{display:"flex",gap:"0.9rem",borderTop:`1px solid ${PL}`,paddingTop:"0.85rem",flexWrap:"wrap"}}>
+                    <span style={{fontSize:"0.78rem",color:MUTED}}>📐 {p.area}</span>
+                    {p.rooms&&<span style={{fontSize:"0.78rem",color:MUTED}}>🛏 {p.rooms} rec.</span>}
+                    {p.baths&&<span style={{fontSize:"0.78rem",color:MUTED}}>🚿 {p.baths} baños</span>}
+                    {p.parking&&<span style={{fontSize:"0.78rem",color:MUTED}}>🚗 {p.parking} caj.</span>}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* POR QUÉ ELEGIRNOS */}
+      <div style={{maxWidth:"1120px",margin:"5rem auto",padding:"0 2rem"}}>
+        <h2 style={{fontSize:"1.9rem",fontWeight:800,color:DARK,textAlign:"center",marginBottom:"2.5rem"}}>¿Por qué elegirnos?</h2>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:"1.5rem"}}>
+          {[["🤝","Asesoría Personalizada","Te acompañamos en cada paso del proceso, desde la búsqueda hasta la firma."],
+            ["📋","Trámites 100% Seguros","Escrituración transparente con notario certificado y sin costos ocultos."],
+            ["💰","Opciones de Financiamiento","Crédito hipotecario con los mejores bancos y tasas preferenciales."],
+            ["🌐","Presencia Regional","Oficinas en los destinos más cotizados del Caribe y Sureste de México."]
+          ].map(([icon,title,text])=>(
+            <div key={title}
+              onMouseEnter={e=>e.currentTarget.style.background=PL}
+              onMouseLeave={e=>e.currentTarget.style.background=W}
+              style={{padding:"1.6rem",background:W,borderRadius:"14px",border:`1px solid rgba(141,181,100,0.3)`,textAlign:"center",transition:"background 0.2s"}}>
+              <div style={{fontSize:"2.2rem",marginBottom:"0.75rem"}}>{icon}</div>
+              <h4 style={{margin:"0 0 0.6rem",color:DARK,fontWeight:700,fontSize:"0.95rem"}}>{title}</h4>
+              <p style={{margin:0,fontSize:"0.83rem",color:MUTED,lineHeight:1.65}}>{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* FOOTER */}
+      <footer style={{background:DARK,color:"rgba(255,255,255,0.65)",padding:"3.5rem 2rem 2rem",marginTop:"2rem"}}>
+        <div style={{maxWidth:"1120px",margin:"0 auto"}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:"2.5rem",marginBottom:"2.5rem"}}>
+            <div>
+              <div style={{fontWeight:800,fontSize:"1.1rem",color:W,marginBottom:"0.85rem"}}>🌿 Raíces Verdes Inmobiliaria</div>
+              <p style={{fontSize:"0.85rem",lineHeight:1.7,margin:0}}>Tu aliado de confianza en bienes raíces del Caribe Mexicano desde 2009.</p>
+            </div>
+            <div>
+              <div style={{fontWeight:700,color:P,marginBottom:"0.85rem",fontSize:"0.8rem",letterSpacing:"1px",textTransform:"uppercase"}}>Contacto</div>
+              <div style={{fontSize:"0.85rem",lineHeight:2.1}}>
+                <div>📞 +52 984 100 0000</div>
+                <div>✉️ info@raicesverdes.mx</div>
+                <div>📍 Av. Constituyentes #100, PDC</div>
+                <div>🕐 Lun–Sáb: 9:00–18:00</div>
+              </div>
+            </div>
+            <div>
+              <div style={{fontWeight:700,color:P,marginBottom:"0.85rem",fontSize:"0.8rem",letterSpacing:"1px",textTransform:"uppercase"}}>Métodos de Pago</div>
+              <div style={{display:"flex",flexWrap:"wrap",gap:"0.6rem"}}>
+                {payments.map(m=>(
+                  <div key={m.label} style={{background:m.bg,color:W,borderRadius:"7px",padding:"0.4rem 0.9rem",fontSize:"0.78rem",fontWeight:700}}>{m.icon} {m.label}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div style={{borderTop:"1px solid rgba(255,255,255,0.1)",paddingTop:"1.5rem",textAlign:"center",fontSize:"0.78rem"}}>
+            © 2025 Raíces Verdes Inmobiliaria S.A. de C.V. · Todos los derechos reservados · AMPI afiliada
+          </div>
+        </div>
+      </footer>
+
+      {/* MODAL */}
+      {sel&&(
+        <div onClick={e=>e.target===e.currentTarget&&close()}
+          style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.65)",zIndex:300,display:"flex",alignItems:"flex-start",justifyContent:"center",overflowY:"auto",padding:"2rem 1rem"}}>
+          <div style={{background:W,borderRadius:"18px",width:"100%",maxWidth:"740px",overflow:"hidden",margin:"auto",boxShadow:"0 30px 80px rgba(0,0,0,0.4)"}}>
+            <div style={{position:"relative",height:"280px",overflow:"hidden"}}>
+              <img src={sel.image} alt={sel.title} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+              <div style={{position:"absolute",inset:0,background:"linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 50%)"}}/>
+              <button onClick={close} style={{position:"absolute",top:"1rem",right:"1rem",background:"rgba(0,0,0,0.55)",color:W,border:"none",borderRadius:"50%",width:"38px",height:"38px",fontSize:"1rem",cursor:"pointer",fontWeight:700}}>✕</button>
+              <span style={{position:"absolute",top:"1rem",left:"1rem",background:P,color:W,fontSize:"0.72rem",fontWeight:700,borderRadius:"20px",padding:"0.3rem 0.9rem"}}>{sel.type}</span>
+            </div>
+            <div style={{padding:"1.85rem 2rem"}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:"1rem",marginBottom:"0.5rem",flexWrap:"wrap"}}>
+                <h2 style={{margin:0,fontSize:"1.4rem",fontWeight:800,color:DARK,flex:1}}>{sel.title}</h2>
+                <div style={{textAlign:"right"}}>
+                  <div style={{fontSize:"1.5rem",fontWeight:900,color:PD,lineHeight:1}}>{sel.price}</div>
+                  <div style={{fontSize:"0.78rem",color:MUTED}}>{sel.priceUSD}</div>
+                </div>
+              </div>
+              <div style={{color:MUTED,fontSize:"0.87rem",marginBottom:"1.25rem"}}>📍 {sel.location}</div>
+
+              <div style={{display:"flex",gap:"1.25rem",padding:"1rem 1.25rem",background:PL,borderRadius:"10px",marginBottom:"1.25rem",flexWrap:"wrap"}}>
+                <span style={{fontSize:"0.88rem",color:PD}}>📐 <b>{sel.area}</b></span>
+                {sel.rooms&&<span style={{fontSize:"0.88rem",color:PD}}>🛏 <b>{sel.rooms} recámaras</b></span>}
+                {sel.baths&&<span style={{fontSize:"0.88rem",color:PD}}>🚿 <b>{sel.baths} baños</b></span>}
+                {sel.parking&&<span style={{fontSize:"0.88rem",color:PD}}>🚗 <b>{sel.parking} cajones</b></span>}
+              </div>
+
+              <p style={{color:"#3D5030",lineHeight:1.72,marginBottom:"1.4rem",fontSize:"0.93rem"}}>{sel.description}</p>
+
+              <div style={{marginBottom:"1.5rem"}}>
+                <div style={{fontWeight:700,color:DARK,marginBottom:"0.75rem",fontSize:"0.92rem"}}>✨ Características Incluidas</div>
+                <div style={{display:"flex",flexWrap:"wrap",gap:"0.5rem"}}>
+                  {sel.features.map(f=>(
+                    <span key={f} style={{background:PL,border:`1px solid ${P}`,color:PD,fontSize:"0.78rem",borderRadius:"20px",padding:"0.28rem 0.85rem",fontWeight:600}}>✓ {f}</span>
+                  ))}
+                </div>
+              </div>
+
+              {/* PAGOS */}
+              <div style={{background:"#F5FAF0",border:`1px solid rgba(141,181,100,0.3)`,borderRadius:"12px",padding:"1.25rem 1.4rem",marginBottom:"1.25rem"}}>
+                <div style={{fontWeight:700,color:DARK,marginBottom:"0.35rem",fontSize:"0.92rem"}}>💳 Apartar esta Propiedad</div>
+                <div style={{fontSize:"0.78rem",color:MUTED,marginBottom:"0.85rem"}}>Selecciona tu método de pago para hacer un apartado del 5% y asegurar tu proceso por 30 días:</div>
+                <div style={{display:"flex",gap:"0.6rem",flexWrap:"wrap"}}>
+                  {payments.map(m=>(
+                    <button key={m.label} onClick={()=>setPay(pay===m.label?null:m.label)}
+                      style={{background:pay===m.label?m.bg:"rgba(0,0,0,0.06)",color:pay===m.label?W:TEXT,border:pay===m.label?`2px solid ${m.bg}`:"1px solid rgba(0,0,0,0.12)",borderRadius:"9px",padding:"0.45rem 1rem",fontSize:"0.8rem",fontWeight:700,cursor:"pointer",transition:"all 0.2s"}}>{m.icon} {m.label}</button>
+                  ))}
+                </div>
+                {pay&&(
+                  <div style={{marginTop:"1rem",padding:"0.85rem",background:W,borderRadius:"8px",border:`1px solid rgba(141,181,100,0.4)`,fontSize:"0.83rem",color:TEXT}}>
+                    <b>{pay}:</b> {payments.find(m=>m.label===pay)?.info}
+                  </div>
+                )}
+              </div>
+
+              {/* VENDEDOR */}
+              <div style={{display:"flex",alignItems:"center",gap:"1rem",padding:"1rem 1.25rem",background:PL,borderRadius:"12px",marginBottom:"1.25rem"}}>
+                <div style={{width:"46px",height:"46px",borderRadius:"50%",background:P,color:W,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:"1rem",flexShrink:0}}>
+                  {sel.seller.name.split(" ").map(n=>n[0]).join("")}
+                </div>
+                <div style={{flex:1}}>
+                  <div style={{fontWeight:700,color:DARK,fontSize:"0.95rem"}}>{sel.seller.name}</div>
+                  <div style={{fontSize:"0.78rem",color:MUTED}}>Agente Certificado · {sel.seller.years} años de experiencia</div>
+                  <div style={{fontSize:"0.78rem",color:P,fontWeight:600,marginTop:"0.2rem"}}>{sel.seller.phone} · {sel.seller.email}</div>
+                </div>
+              </div>
+
+              {/* FORMULARIO */}
+              {!showForm?(
+                <button onClick={()=>setShowForm(true)}
+                  onMouseEnter={e=>e.target.style.background=PD}
+                  onMouseLeave={e=>e.target.style.background=P}
+                  style={{width:"100%",background:P,color:W,border:"none",borderRadius:"12px",padding:"1rem",fontSize:"1rem",fontWeight:800,cursor:"pointer",transition:"background 0.2s"}}>
+                  📩 Solicitar Informes al Vendedor
+                </button>
+              ):sent?(
+                <div style={{textAlign:"center",padding:"1.5rem",background:PL,borderRadius:"12px",border:`1px solid ${P}`}}>
+                  <div style={{fontSize:"2rem",marginBottom:"0.5rem"}}>✅</div>
+                  <div style={{fontWeight:700,color:PD,marginBottom:"0.3rem"}}>¡Mensaje enviado exitosamente!</div>
+                  <div style={{fontSize:"0.85rem",color:MUTED}}>{sel.seller.name} se pondrá en contacto contigo a la brevedad.</div>
+                </div>
+              ):(
+                <div style={{background:PL,borderRadius:"12px",padding:"1.4rem",border:`1px solid rgba(141,181,100,0.4)`}}>
+                  <div style={{fontWeight:700,color:DARK,marginBottom:"1rem",fontSize:"0.95rem"}}>📬 Contactar a {sel.seller.name}</div>
+                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0.75rem",marginBottom:"0.75rem"}}>
+                    <input type="text" placeholder="Nombre completo *" value={form.name} onChange={e=>setForm(f=>({...f,name:e.target.value}))}
+                      style={{padding:"0.7rem",borderRadius:"8px",border:`1px solid rgba(141,181,100,0.5)`,outline:"none",fontSize:"0.88rem",background:W,color:TEXT,width:"100%"}}/>
+                    <input type="email" placeholder="Correo electrónico *" value={form.email} onChange={e=>setForm(f=>({...f,email:e.target.value}))}
+                      style={{padding:"0.7rem",borderRadius:"8px",border:`1px solid rgba(141,181,100,0.5)`,outline:"none",fontSize:"0.88rem",background:W,color:TEXT,width:"100%"}}/>
+                  </div>
+                  <input type="tel" placeholder="Teléfono (opcional)" value={form.phone} onChange={e=>setForm(f=>({...f,phone:e.target.value}))}
+                    style={{width:"100%",padding:"0.7rem",marginBottom:"0.75rem",borderRadius:"8px",border:`1px solid rgba(141,181,100,0.5)`,outline:"none",fontSize:"0.88rem",background:W,color:TEXT}}/>
+                  <textarea rows={3} placeholder={`Hola ${sel.seller.name}, me interesa la propiedad "${sel.title}". ¿Podría darme más información?`}
+                    value={form.message} onChange={e=>setForm(f=>({...f,message:e.target.value}))}
+                    style={{width:"100%",padding:"0.7rem",marginBottom:"0.85rem",borderRadius:"8px",border:`1px solid rgba(141,181,100,0.5)`,outline:"none",fontSize:"0.88rem",resize:"vertical",background:W,color:TEXT,fontFamily:"inherit"}}/>
+                  <div style={{display:"flex",gap:"0.75rem"}}>
+                    <button onClick={send}
+                      style={{flex:1,background:!form.name||!form.email?MUTED:P,color:W,border:"none",borderRadius:"9px",padding:"0.8rem",fontWeight:700,cursor:"pointer",fontSize:"0.95rem"}}>
+                      📤 Enviar Mensaje
+                    </button>
+                    <button onClick={()=>setShowForm(false)}
+                      style={{background:"transparent",color:MUTED,border:`1px solid ${MUTED}`,borderRadius:"9px",padding:"0.8rem 1.1rem",cursor:"pointer",fontSize:"0.88rem"}}>
+                      Cancelar
+                    </button>
+                  </div>
+                  {(!form.name||!form.email)&&<p style={{fontSize:"0.75rem",color:MUTED,margin:"0.5rem 0 0",textAlign:"center"}}>* Nombre y correo son obligatorios</p>}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+const root=ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App/>);
+</script>
+</body>
+</html>
